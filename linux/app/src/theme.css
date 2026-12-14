@@ -90,8 +90,9 @@ window.ef label {
   color: inherit;
 }
 
-/* Keyboard focus stays visible everywhere. */
-window.ef *:focus-visible {
+/* Keyboard focus stays visible everywhere. GTK also flags every ancestor
+   of the focused widget :focus-visible, so match the focused one only. */
+window.ef *:focus:focus-visible {
   outline: 2px solid var(--trace);
   outline-offset: -2px;
 }
